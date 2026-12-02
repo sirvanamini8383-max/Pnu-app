@@ -130,7 +130,9 @@
         </a>
 
         <!-- لیست نظرات اینجا نمایش داده میشن -->
-        <div class="review-list" id="reviewList"></div>
+        <div class="review-list" id="reviewList">
+            <p style="text-align:center; color:#6b7280; font-size:14px; margin-top: 15px;">هنوز نظری ثبت نشده است. اولین نفر باشید!</p>
+        </div>
     </div>
 
     <!-- اسکریپت لیست دروس -->
@@ -143,42 +145,39 @@
         });
     </script>
 
-    <!-- اسکریپت نمایش لیست نظرات به صورت هوشمند -->
+    <!-- اسکریپت نمایش لیست نظرات -->
     <script>
         // ==========================================================
-        // 💡 اینجا رو دیگه لازم نیست کد طولانی بذاری. 
-        // فقط نظرات جدید رو با همون شکل زیر، پشت سر هم اضافه کن:
-        // { name: "اسم", rating: تعداد ستاره (1 تا 5), text: "متن نظر" },
+        // 💡 راهنما: هر وقت نظر واقعی از پرس‌لاین اومد، دقیقاً با این فرمت اینجا اضافه کن:
+        // { name: "اسم دانشجو", rating: 5, text: "متن نظری که نوشته" },
         // ==========================================================
         
         const reviews = [
-            { name: "سیروان امینی", rating: 5, text: "سایت بسیار عالی و کاربردی است. دستت درد نکنه." },
-            { name: "علی", rating: 4, text: "خیلی خوبه، فقط کاش نمونه سوالات هم زودتر اضافه بشه." },
-            { name: "زهرا", rating: 5, text: "خیلی راحت میشه کتاب‌ها رو دانلود کرد. ممنون." },
-            { name: "محمد", rating: 5, text: "بهترین سایت برای بچه‌های پیام نور. خسته نباشی." },
-            { name: "نگار", rating: 4, text: "طراحی سایت خیلی قشنگه. مرسی." }
-            // نظر بعدی رو دقیقاً زیر این خط با همون فرمت اضافه کن
+            // نظرات واقعی از این خط به بعد نوشته میشن...
         ];
 
         // این بخش کد به صورت خودکار نظرات رو روی صفحه می‌چینه
         const reviewList = document.getElementById('reviewList');
         
-        reviews.forEach(review => {
-            let starsHtml = '';
-            for (let i = 0; i < review.rating; i++) starsHtml += '★';
-            for (let i = review.rating; i < 5; i++) starsHtml += '☆';
+        if (reviews.length > 0) {
+            reviewList.innerHTML = ''; // پاک کردن پیغام پیش‌فرض
+            reviews.forEach(review => {
+                let starsHtml = '';
+                for (let i = 0; i < review.rating; i++) starsHtml += '★';
+                for (let i = review.rating; i < 5; i++) starsHtml += '☆';
 
-            const reviewDiv = document.createElement('div');
-            reviewDiv.className = 'review-item';
-            reviewDiv.innerHTML = `
-                <div class="review-header">
-                    <span class="review-name">${review.name}</span>
-                    <span class="review-stars">${starsHtml}</span>
-                </div>
-                <p class="review-text">${review.text}</p>
-            `;
-            reviewList.appendChild(reviewDiv);
-        });
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = 'review-item';
+                reviewDiv.innerHTML = `
+                    <div class="review-header">
+                        <span class="review-name">${review.name}</span>
+                        <span class="review-stars">${starsHtml}</span>
+                    </div>
+                    <p class="review-text">${review.text}</p>
+                `;
+                reviewList.appendChild(reviewDiv);
+            });
+        }
     </script>
 </body>
     </html>
