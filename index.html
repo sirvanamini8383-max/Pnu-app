@@ -29,10 +29,18 @@
         /* استایل بخش نظرات */
         .reviews-container { background-color: white; border-radius: 15px; padding: 25px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); width: 100%; max-width: 400px; text-align: center; margin-top: 20px; margin-bottom: 40px; }
         .reviews-container h2 { font-size: 18px; color: #1e3a8a; margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
-        .reviews-container p { margin-bottom: 20px; }
         
-        .review-btn { background: #1e3a8a; color: white; border: none; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; display: inline-block; box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2); transition: 0.2s; }
+        .review-btn { background: #1e3a8a; color: white; border: none; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 16px; display: inline-block; box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2); transition: 0.2s; margin-bottom: 25px; }
         .review-btn:active { transform: scale(0.97); background: #1e40af; }
+
+        /* استایل لیست نظرات */
+        .review-list { display: flex; flex-direction: column; gap: 15px; text-align: right; }
+        .review-item { border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; }
+        .review-item:last-child { border-bottom: none; }
+        .review-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+        .review-name { font-weight: bold; color: #1e3a8a; }
+        .review-stars { color: #fbbf24; font-size: 16px; }
+        .review-text { font-size: 14px; color: #4b5563; line-height: 1.5; margin: 0; }
     </style>
 </head>
 <body>
@@ -113,13 +121,16 @@
         <a href="course.html" class="course-item"><span>📖 آشنایی با کتاب خانه و مهارت های سواد اطلاعاتی</span><span>◀</span></a>
     </div>
 
-    <!-- بخش نظرات و امتیازدهی (متصل به پرس‌لاین) -->
+    <!-- بخش نظرات و امتیازدهی -->
     <div class="reviews-container">
-        <h2>نظرسنجی و امتیازدهی</h2>
-        <p>برای ثبت نظر و امتیاز خود درباره این سایت، روی دکمه زیر کلیک کنید:</p>
+        <h2>نظرات دانشجویان</h2>
+        
         <a href="https://survey.porsline.ir/s/QMg16iwl" target="_blank" class="review-btn">
             📝 ثبت نظر و امتیاز
         </a>
+
+        <!-- لیست نظرات اینجا نمایش داده میشن -->
+        <div class="review-list" id="reviewList"></div>
     </div>
 
     <!-- اسکریپت لیست دروس -->
@@ -131,5 +142,43 @@
             });
         });
     </script>
+
+    <!-- اسکریپت نمایش لیست نظرات به صورت هوشمند -->
+    <script>
+        // ==========================================================
+        // 💡 اینجا رو دیگه لازم نیست کد طولانی بذاری. 
+        // فقط نظرات جدید رو با همون شکل زیر، پشت سر هم اضافه کن:
+        // { name: "اسم", rating: تعداد ستاره (1 تا 5), text: "متن نظر" },
+        // ==========================================================
+        
+        const reviews = [
+            { name: "سیروان امینی", rating: 5, text: "سایت بسیار عالی و کاربردی است. دستت درد نکنه." },
+            { name: "علی", rating: 4, text: "خیلی خوبه، فقط کاش نمونه سوالات هم زودتر اضافه بشه." },
+            { name: "زهرا", rating: 5, text: "خیلی راحت میشه کتاب‌ها رو دانلود کرد. ممنون." },
+            { name: "محمد", rating: 5, text: "بهترین سایت برای بچه‌های پیام نور. خسته نباشی." },
+            { name: "نگار", rating: 4, text: "طراحی سایت خیلی قشنگه. مرسی." }
+            // نظر بعدی رو دقیقاً زیر این خط با همون فرمت اضافه کن
+        ];
+
+        // این بخش کد به صورت خودکار نظرات رو روی صفحه می‌چینه
+        const reviewList = document.getElementById('reviewList');
+        
+        reviews.forEach(review => {
+            let starsHtml = '';
+            for (let i = 0; i < review.rating; i++) starsHtml += '★';
+            for (let i = review.rating; i < 5; i++) starsHtml += '☆';
+
+            const reviewDiv = document.createElement('div');
+            reviewDiv.className = 'review-item';
+            reviewDiv.innerHTML = `
+                <div class="review-header">
+                    <span class="review-name">${review.name}</span>
+                    <span class="review-stars">${starsHtml}</span>
+                </div>
+                <p class="review-text">${review.text}</p>
+            `;
+            reviewList.appendChild(reviewDiv);
+        });
+    </script>
 </body>
-                                                      </html>
+    </html>
