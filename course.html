@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>جزئیات درس</title>
     
-    <!-- کد گوگل آنالیتیکس (ثبت بازدید و دانلودها) -->
+    <!-- کد گوگل آنالیتیکس -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ0BFHMJZ8"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -118,7 +118,13 @@
                 'مبانی و اصول مدیریت آموزشی': 'pdfs/book-mabani-va-osoul-modiriat-amouzeshi.pdf', 
                 'روان شناسی تفاوت فردی': 'book-ravanshenasi-tafavot-fardi.pdf', 
                 'روان شناسی تفاوت های فردی': 'book-ravanshenasi-tafavot-fardi.pdf', 
-                'روان شناسی رشد': 'book-ravanshenasi-roshd.pdf'
+                'روان شناسی رشد': 'book-ravanshenasi-roshd.pdf',
+
+                // ۴ کتاب جدید
+                'اصول حسابداری': 'pdfs/book-osoul-hesabdari.pdf',
+                'برنامه ریزی درسی دوره تحصیلی متوسطه': 'pdfs/book-barname-rizi-motavaset.pdf',
+                'کاربرد رایانه در تعلیم و تربیت': 'pdfs/book-karbord-rayaneh-talim-tarbiat.pdf',
+                'متون تخصصی علوم تربیتی': 'pdfs/book-motoon-takhassosi-oloom-tarbiati.pdf'
             };
 
             const jozveFiles = {
@@ -181,15 +187,25 @@
             };
 
             let targetBook = null, targetJozve = null;
-            for (let key in bookFiles) { if (cleanText(key) === cleanText(courseName) || cleanText(courseName).includes(cleanText(key)) || cleanText(key).includes(cleanText(courseName))) { targetBook = bookFiles[key]; break; } }
-            for (let key in jozveFiles) { if (cleanText(key) === cleanText(courseName) || cleanText(courseName).includes(cleanText(key)) || cleanText(key).includes(cleanText(courseName))) { targetJozve = jozveFiles[key]; break; } }
+            for (let key in bookFiles) {
+                if (cleanText(key) === cleanText(courseName) || cleanText(courseName).includes(cleanText(key)) || cleanText(key).includes(cleanText(courseName))) {
+                    targetBook = bookFiles[key];
+                    break;
+                }
+            }
+            for (let key in jozveFiles) {
+                if (cleanText(key) === cleanText(courseName) || cleanText(courseName).includes(cleanText(key)) || cleanText(key).includes(cleanText(courseName))) {
+                    targetJozve = jozveFiles[key];
+                    break;
+                }
+            }
 
             const baseUrl = 'https://sirvanamini8383-max.github.io/Pnu-app/';
             
             const bookBtn = document.getElementById('book-btn');
             if (targetBook && bookBtn) {
                 bookBtn.href = baseUrl + targetBook;
-                bookBtn.setAttribute('download', ''); 
+                bookBtn.setAttribute('download', '');
                 bookBtn.addEventListener('click', function() {
                     gtag('event', 'download_book', { 'course_name': courseName });
                 });
